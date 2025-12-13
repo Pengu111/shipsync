@@ -107,12 +107,14 @@ Route::get('/loginshow', [AuthController::class, 'showLoginForm'])->name('login'
 Route::post('/login', [AuthController::class, 'authenticate'])->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// USER MANAGEMENT (protected)
 Route::middleware('auth.token')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
+    Route::post('/users', [AuthController::class, 'storeUser'])->name('users.store');
+    Route::get('/users', [AuthController::class, 'indexUsers'])
+    ->name('users.index');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
-//
-Route::get('/', function () {
-    return view('company_profile.index');
-});
+//Company-Profile
+Route::view('/', 'company_profile.index')
+    ->name('company.profile');

@@ -6,6 +6,7 @@
         ['label'=>'Invoices',  'route'=>'invoices.index',  'icon'=>'clipboard-document-list'],
         ['label'=>'Customers', 'route'=>'customers.index', 'icon'=>'users'],
         ['label'=>'Services',  'route'=>'services.index',  'icon'=>'wrench-screwdriver'],
+        ['label'=>'user',      'route'=>'users.index',     'icon'=>'user-circle'],
 
         // GROUP: DRIVERS
         [
